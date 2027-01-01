@@ -40,7 +40,8 @@ export default function FlipBook({book}:{book:Book}){
   const stopSpeak=useCallback(()=>{try{audioRef.current?.pause();audioRef.current=null;}catch{} try{speechSynthesis.cancel()}catch{} setSpeaking(false);},[]);
   useEffect(()=>()=>{try{audioRef.current?.pause()}catch{} try{speechSynthesis.cancel()}catch{}},[]);
 
-  const total=mode==='full-spread'?book.pages.length+2:book.pages.length*2+1;
+  // info + cover + story pages + The End recommendation page
+  const total=mode==='full-spread'?book.pages.length+3:book.pages.length*2+3;
   const onFlip=useCallback((e:{data:number})=>{
     stopSpeak();
     setPage(e.data);
@@ -105,16 +106,29 @@ export default function FlipBook({book}:{book:Book}){
         </div></Page>);
       }
     });
-    const recs=books.filter(b=>b.id!==book.id).slice(0,3);
-    out.push(<Page key="end"><div className="h-full flex flex-col items-center justify-center bg-[#fdfaf7] p-6 text-center">
-      <h2 className="text-4xl font-bold text-[#785e3a] mb-4" style={{fontFamily:'Bubblegum Sans,cursive'}}>The End</h2>
-      <p className="text-[#a68c69] text-xl mb-6">Thanks for reading! ✨</p>
+    // Related recommendations: same category + shared tags first, with a
+    // stable per-book tie-break so every book gets its own varied trio.
+    const generic=new Set(['Chinese idiom','moral story','moral lesson','folk tale','idiom']);
+    const hash=(s:string)=>{let h=0;for(let i=0;i<s.length;i++)h=(h*31+s.charCodeAt(i))>>>0;return h;};
+    const recs=books.filter(b=>b.id!==book.id).map(b=>{
+      const shared=b.tags.filter(t=>book.tags.includes(t));
+      const score=(b.category===book.category?3:0)+shared.reduce((n,t)=>n+(generic.has(t)?0.5:2),0);
+      return {b,score,tie:hash(`${book.id}:${b.id}`)};
+    }).sort((a,b)=>b.score-a.score||a.tie-b.tie).slice(0,3).map(x=>x.b);
+    out.push(<Page key="end"><div className="h-full overflow-y-auto bg-[#fdfaf7] px-4 py-4 text-center">
+      <div className="m-auto flex min-h-full w-full flex-col items-center justify-center">
+      <h2 className="text-3xl sm:text-4xl font-bold text-[#785e3a] mb-2" style={{fontFamily:'Bubblegum Sans,cursive'}}>The End</h2>
+      <p className="text-[#a68c69] text-lg sm:text-xl mb-4">Thanks for reading! ✨</p>
       <h3 className="font-bold text-[#785e3a] mb-3">You might also enjoy:</h3>
-      <div className="flex gap-3 justify-center">{recs.map(b=>
-        <Link key={b.id} href={`/book/${b.id}/`} className="w-24"><img src={asset(b.coverImage)} alt={b.title} className="rounded-lg shadow aspect-[3/4] object-cover w-full"/>
-        <span className="text-xs text-[#785e3a]">{b.title}</span></Link>)}
+      <div className="grid w-full max-w-sm grid-cols-3 items-start gap-2 sm:gap-3">{recs.map(b=>
+        <Link key={b.id} href={`/book/${b.id}/`} className="flex min-w-0 flex-col items-center">
+          <img src={asset(b.coverImage)} alt={b.title} className="rounded-lg shadow aspect-[3/4] object-cover w-full"/>
+          <span className="mt-1.5 block min-h-[2.4em] w-full overflow-hidden text-[11px] leading-tight text-[#785e3a] sm:text-xs"
+            style={{display:'-webkit-box',WebkitLineClamp:2,WebkitBoxOrient:'vertical'}}>{b.title}</span>
+        </Link>)}
       </div>
-      <Link href="/" className="mt-6 bg-[#FF8A65] text-white px-6 py-2 rounded-full font-semibold">🏠 Back to Library</Link>
+      <Link href="/" className="relative z-10 mt-3 shrink-0 bg-[#FF8A65] text-white px-6 py-2 rounded-full font-semibold">🏠 Back to Library</Link>
+      </div>
     </div></Page>);
     return out;
   },[book,mode]);
@@ -141,7 +155,7 @@ export default function FlipBook({book}:{book:Book}){
     </div>
     <div className="shrink-0 flex items-center justify-center gap-3 pt-2" style={{paddingBottom:'max(0.25rem, env(safe-area-inset-bottom))'} }>
       <button onClick={()=>flip(-1)} disabled={page<=0} className="bg-[#FF8A65] disabled:opacity-40 text-white px-5 py-2 rounded-full font-semibold">‹ Previous</button>
-      <span className="text-[#5D4037] font-semibold">{page===0?'Info':page>=total-1?'The End':`Page ${page} of ${total-1}`}</span>
+      <span className="text-[#5D4037] font-semibold">{page===0?'Info':page===1?'Cover':page>=total-1?'The End':`Page ${mode==='full-spread'?page-1:Math.ceil((page-1)/2)} of ${book.pages.length}`}</span>
       <button onClick={()=>flip(1)} disabled={page>=total-1} className="bg-[#FF8A65] disabled:opacity-40 text-white px-5 py-2 rounded-full font-semibold">Next ›</button>
     </div>
   </div>;
