@@ -1,0 +1,18 @@
+{
+  "id": "the-dragons-eyes",
+  "title": "The Dragon's Eyes",
+  "description": "Young artist Mei paints a magnificent dragon, but it only comes alive when she adds the final touch — its eyes.",
+  "author": "Kids Book Project",
+  "illustrator": "Kids Book Project",
+  "coverImage": "cover.webp",
+  "totalPages": 12,
+  "ageRange": "4–8",
+  "tags": [
+    "Chinese idiom",
+    "dragon",
+    "art",
+    "painting",
+    "画龙点睛"
+  ],
+  "category": "Chinese Idiom"
+}

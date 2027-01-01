@@ -1,0 +1,19 @@
+{
+  "id": "snake-with-feet",
+  "title": "Snake with Feet",
+  "description": "Based on the Chinese idiom 'Huà Shé Tiān Zú' (画蛇添足) — Uncle Zhang draws the fastest snake, then adds feet and loses the prize, learning that doing more than needed can ruin a good thing.",
+  "author": "Kids Book Project",
+  "illustrator": "Kids Book Project",
+  "coverImage": "cover.webp",
+  "totalPages": 16,
+  "ageRange": "4–8",
+  "category": "Chinese Idiom",
+  "tags": [
+    "Chinese idiom",
+    "folk tale",
+    "moral story",
+    "snake",
+    "drawing",
+    "knowing when to stop"
+  ]
+}
