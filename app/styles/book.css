@@ -1,0 +1,938 @@
+/* Book styles */
+.book-container {
+  padding: 20px;
+  margin: 0 auto;
+  background: linear-gradient(to bottom, #fdfaf7, #e9ecef);
+  border-radius: 8px;
+  width: 95vw;
+  height: 95vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+}
+
+/* Flipbook wrapper and container */
+.flipbook-wrapper {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background: #fff;
+  z-index: 40;
+}
+
+.flipbook-container {
+  width: 90vw;
+  height: 85vh;
+  padding: 7rem 7rem 12rem 7rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+}
+
+/* Demo book overrides */
+.demo-book {
+  margin: 0 auto !important;
+  box-shadow: 0 0 20px rgba(0, 0, 0, 0.2) !important;
+}
+
+/* Page styles */
+.page {
+  padding: 0;
+  background-color: #fdfaf7;
+  border: solid 4px #d4c4b0;
+  margin: 0;
+  position: relative;
+  box-sizing: border-box;
+  height: 100%;
+}
+
+.page.--left {
+  border-right: 0;
+}
+
+.page.--right {
+  border-left: 0;
+}
+
+.page-content {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  position: relative;
+  font-family: 'Patrick Hand', cursive;
+  overflow: hidden;
+  padding: 0;
+}
+
+.page-content::after {
+  content: '';
+  position: absolute;
+  right: 0;
+  top: 0;
+  bottom: 0;
+  width: 60px;
+  background: linear-gradient(to right, transparent, rgba(0, 0, 0, 0.3));
+  pointer-events: none;
+}
+
+.page.--left .page-content::after {
+  right: 0;
+  background: linear-gradient(to right, transparent, rgba(0, 0, 0, 0.3));
+}
+
+.page.--right .page-content::after {
+  right: auto;
+  left: 0;
+  background: linear-gradient(to left, transparent, rgba(0, 0, 0, 0.3));
+}
+
+/* 为最后一页（The End页面）移除装订线阴影 */
+.page-end.page.--left .page-content::after {
+  display: none !important;
+}
+
+/* 确保最后一页作为右页时显示装订线阴影 */
+.page-end.page.--right .page-content::after {
+  display: block !important;
+  right: auto;
+  left: 0;
+  width: 80px;
+  background: linear-gradient(to left, transparent, rgba(0, 0, 0, 0.35));
+}
+
+/* 移除最后一页的所有阴影和边缘效果 */
+.page-end.page {
+  box-shadow: none !important;
+}
+
+.page-end.page.--left {
+  border-right: solid 4px #d4c4b0 !important;
+}
+
+.page-end.page.--right {
+  border-left: solid 4px #d4c4b0 !important;
+}
+
+/* 覆盖react-pageflip库的最后一页阴影效果（但只针对左页） */
+.stf__item:last-child.--left {
+  box-shadow: none !important;
+}
+
+.stf__item:last-child.--left .page-content::after {
+  display: none !important;
+}
+
+.stf__block.--right {
+  transform-origin: 0 50% !important;
+}
+
+/* Flip book styles */
+.stf__parent {
+  background: #fdfaf7;
+  margin: 0 auto;
+  box-shadow: 0 0 20px rgba(0, 0, 0, 0.2);
+  border-radius: 4px;
+  position: relative;
+}
+
+.stf__wrapper {
+  position: relative !important;
+  box-shadow: inset 0 0 30px rgba(0, 0, 0, 0.15);
+}
+
+.stf__block {
+  background: #fdfaf7;
+  position: absolute;
+  transform-origin: 0 50%;
+  box-shadow: 0 0 8px rgba(0, 0, 0, 0.4);
+}
+
+.stf__item {
+  background: #fdfaf7;
+  position: absolute;
+  box-shadow: inset 0 0 10px rgba(0, 0, 0, 0.1);
+}
+
+.--simple {
+  box-shadow: none !important;
+}
+
+.stf__block.--left {
+  transform-origin: 100% 50% !important;
+}
+
+.page img,
+.page-content img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  padding: 0;
+  margin: 0;
+}
+
+.page.--left img,
+.page-content.--left img {
+  margin-left: 3px;
+  margin-right: 3px;
+}
+
+.page.--right img,
+.page-content.--right img {
+  margin-left: 3px;
+  margin-right: 3px;
+}
+
+/* 确保封面图片也使用相同的样式 */
+.page img[alt="Cover"] {
+  width: calc(100% - 20px);
+  height: 100%;
+  object-fit: contain;
+  margin: 0 3px;
+  padding: 0;
+}
+
+/* Info page styles */
+.info-page {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  align-items: flex-start;
+  height: 60%;
+  padding: 20px 80px;
+  text-align: left;
+  font-family: 'Bubblegum Sans', cursive;
+  color: #785e3a;
+  background: #fdfaf7;
+}
+
+.info-page h1 {
+  font-size: 36px;
+  margin-bottom: 80px;
+  font-weight: bold;
+  letter-spacing: 2px;
+}
+
+.info-page .subtitle {
+  font-size: 18px;
+  color: #614c2f;
+  margin-bottom: 40px;
+  letter-spacing: 1px;
+}
+
+.info-page .divider {
+  width: 40px;
+  height: 2px;
+  background: #d4c4b0;
+  margin: 40px 0;
+  align-self: flex-start;
+}
+
+.info-page .age-range {
+  font-size: 16px;
+  color: #785e3a;
+  margin-top: 20px;
+  letter-spacing: 1px;
+}
+
+.info-page .authors {
+  margin-top: auto;
+  align-self: flex-end;
+  text-align: right;
+}
+
+.info-page .authors p {
+  font-size: 14px;
+  margin: 8px 0;
+  color: #614c2f;
+  letter-spacing: 1px;
+}
+
+/* Navigation styles */
+.nav-buttons {
+  position: fixed;
+  bottom: 2rem;
+  left: 50%;
+  transform: translateX(-50%) translateY(25%);
+  display: flex;
+  justify-content: center;
+  gap: 2rem;
+  align-items: center;
+  z-index: 50;
+  padding: 1rem;
+  background: rgba(255, 255, 255, 0.9);
+  border-radius: 2rem;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+.nav-button {
+  font-family: 'Bubblegum Sans', cursive;
+  padding: 8px 24px;
+  font-size: 18px;
+  color: #785e3a;
+  background: #fdfaf7;
+  border: 2px solid #d4c4b0;
+  border-radius: 30px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.nav-button:hover:not(:disabled) {
+  background: #785e3a;
+  color: #fdfaf7;
+  border-color: #785e3a;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 8px rgba(0,0,0,0.15);
+}
+
+.nav-button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.nav-button svg {
+  width: 20px;
+  height: 20px;
+}
+
+.progress-bar-container {
+  width: 240px;
+  height: 6px;
+  background: rgba(212, 196, 176, 0.3);
+  border-radius: 10px;
+  margin: 0 auto;
+  position: relative;
+  overflow: hidden;
+  box-shadow: inset 0 1px 2px rgba(0,0,0,0.1);
+}
+
+.progress-bar {
+  height: 100%;
+  background: #FF8A65;
+  border-radius: 4px;
+  transition: width 0.3s ease;
+}
+
+.current-page-text {
+  font-size: 15px;
+  color: #785e3a;
+  text-align: center;
+  margin-top: 10px;
+  font-weight: 500;
+  letter-spacing: 0.5px;
+}
+
+.page-number {
+  position: absolute;
+  bottom: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  margin-bottom: 0;
+  z-index: 20;
+}
+
+.page-number-icon {
+  font-size: 16px;
+  margin-right: 2px;
+}
+
+.page-number-value {
+  position: relative;
+  display: inline-block;
+}
+
+/* 删除装饰性图标 */
+.page-number-value::before,
+.page-number-value::after {
+  display: none;
+}
+
+.page.--left .page-number {
+  right: auto;
+}
+
+.page.--right .page-number {
+  left: 50%;
+}
+
+/* Story text styles */
+.story-text-container {
+  width: fit-content;
+  min-width: 80%;
+  max-width: 90%;
+  min-height: 40px;
+  max-height: 90%;
+  padding: 25px 35px;
+  background: rgba(255, 255, 255, 0.9);
+  border-radius: 20px;
+  position: absolute;
+  bottom: 80px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 10;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(212, 196, 176, 0.3) transparent;
+  border: 1px solid rgba(212, 196, 176, 0.2);
+  transition: all 0.3s ease;
+  margin: 0 auto;
+}
+
+.story-text-container:hover {
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.12);
+  transform: translateX(-50%) translateY(-2px);
+}
+
+.story-text {
+  position: relative;
+  font-family: 'Patrick Hand', cursive;
+  font-size: 1.6rem;
+  line-height: 1.8;
+  color: #5D4037;
+  text-align: left;
+  margin: 0;
+  padding: 0;
+  z-index: 1;
+  letter-spacing: 0.02em;
+  font-weight: 600;
+  text-shadow: 0.3px 0.3px 0px rgba(0, 0, 0, 0.2);
+  white-space: pre-wrap;
+  word-wrap: break-word;
+}
+
+/* 当文本较长时的滚动条样式 */
+.story-text-container::-webkit-scrollbar {
+  width: 4px;
+}
+
+.story-text-container::-webkit-scrollbar-track {
+  background: transparent;
+  border-radius: 10px;
+}
+
+.story-text-container::-webkit-scrollbar-thumb {
+  background-color: rgba(212, 196, 176, 0.5);
+  border-radius: 10px;
+}
+
+.story-text-container::-webkit-scrollbar-thumb:hover {
+  background-color: rgba(212, 196, 176, 0.8);
+}
+
+/* 横向和纵向图片的基本处理 */
+.page-content img.landscape {
+  width: 100%;
+  height: auto;
+  max-height: 100%;
+}
+
+.page-content img.portrait {
+  height: 100%;
+  width: auto;
+  max-width: 100%;
+}
+
+/* Feature buttons styles */
+.feature-buttons {
+  position: fixed;
+  top: 2rem;
+  right: 2rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  z-index: 50;
+}
+
+.feature-button {
+  font-family: 'Bubblegum Sans', cursive;
+  width: 48px;
+  height: 48px;
+  color: #785e3a;
+  background: #fdfaf7;
+  border: 2px solid #d4c4b0;
+  border-radius: 50%;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.feature-button:hover {
+  background: #785e3a;
+  color: #fdfaf7;
+  border-color: #785e3a;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 8px rgba(0,0,0,0.15);
+}
+
+.feature-button svg {
+  width: 24px;
+  height: 24px;
+}
+
+.back-button {
+  position: fixed;
+  top: 2rem;
+  left: 2rem;
+  z-index: 50;
+  font-family: 'Bubblegum Sans', cursive;
+  padding: 8px 24px;
+  font-size: 18px;
+  color: #785e3a;
+  background: #fdfaf7;
+  border: 2px solid #d4c4b0;
+  border-radius: 30px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.back-button:hover {
+  background: #785e3a;
+  color: #fdfaf7;
+  border-color: #785e3a;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 8px rgba(0,0,0,0.15);
+}
+
+.back-button svg {
+  width: 20px;
+  height: 20px;
+}
+
+/* 覆盖react-pageflip库针对最后一页右页的样式 */
+.stf__item:last-child.--right .page-content::after {
+  display: block !important;
+  width: 80px;
+  background: linear-gradient(to left, transparent, rgba(0, 0, 0, 0.35));
+}
+
+/* The End 页面样式 */
+.end-page-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 30px;
+  border-radius: 20px;
+  background-color: rgba(255, 248, 225, 0.5);
+  border: 2px dashed #d4c4b0;
+  box-shadow: 0 4px 15px rgba(121, 94, 58, 0.1);
+  max-height: 90%;
+  overflow-y: auto;
+  max-width: 400px;
+  margin: 0 auto 20px;
+}
+
+.end-decoration {
+  display: flex;
+  gap: 15px;
+  margin: 10px 0;
+  font-size: 24px;
+}
+
+/* 推荐阅读样式 - 更新后的精美卡片设计 */
+.recommendations-container {
+  width: 95%;
+  margin-top: 10px;
+  padding-top: 10px;
+  border-top: 1px dotted #d4c4b0;
+  position: relative;
+  max-height: 65%;
+  overflow-y: hidden;
+}
+
+.recommendations-title-decoration {
+  display: inline-block;
+  margin-right: 8px;
+  transform: rotate(-10deg);
+  position: relative;
+  top: 2px;
+}
+
+.recommendations-container::before,
+.recommendations-container::after {
+  content: '';
+  position: absolute;
+  top: -5px;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background-color: #d4c4b0;
+}
+
+.recommendations-container::before {
+  left: 0;
+}
+
+.recommendations-container::after {
+  right: 0;
+}
+
+/* 新的推荐网格布局 */
+.recommendations-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  margin: 12px 0;
+  max-height: 360px;
+  overflow-y: auto;
+  padding: 0 5px;
+  /* 自定义滚动条 */
+  scrollbar-width: thin;
+  scrollbar-color: #d4c4b0 transparent;
+}
+
+.recommendations-grid::-webkit-scrollbar {
+  width: 6px;
+}
+
+.recommendations-grid::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.recommendations-grid::-webkit-scrollbar-thumb {
+  background-color: #d4c4b0;
+  border-radius: 10px;
+}
+
+.recommendation-card {
+  display: flex;
+  flex-direction: column;
+  border-radius: 12px;
+  overflow: hidden;
+  background: white;
+  box-shadow: 0 5px 15px rgba(121, 94, 58, 0.15);
+  text-decoration: none;
+  transition: all 0.3s ease;
+  transform-origin: center;
+  border: 1px solid #e8d7c3;
+  height: 100%;
+}
+
+.recommendation-card:hover {
+  transform: translateY(-5px) scale(1.02);
+  box-shadow: 0 8px 25px rgba(121, 94, 58, 0.2);
+  border-color: #d4c4b0;
+}
+
+.recommendation-cover {
+  position: relative;
+  height: 160px;
+  overflow: hidden;
+  border-bottom: 3px solid #f8eee1;
+}
+
+.recommendation-cover img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.5s ease;
+}
+
+.recommendation-card:hover .recommendation-cover img {
+  transform: scale(1.08);
+}
+
+.recommendation-ribbon {
+  position: absolute;
+  top: 0;
+  right: 0;
+  background: linear-gradient(135deg, transparent 10px, #FF8A65 10px);
+  width: 36px;
+  height: 36px;
+  display: flex;
+  align-items: flex-start;
+  justify-content: flex-end;
+  padding: 3px;
+}
+
+.recommendation-ribbon span {
+  font-size: 14px;
+  margin-right: 2px;
+  margin-top: 2px;
+}
+
+.recommendation-info {
+  padding: 8px;
+  background: #fff;
+  flex-grow: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+}
+
+.recommendation-info h4 {
+  margin: 0;
+  color: #785e3a;
+  font-size: 14px;
+  font-weight: bold;
+  font-family: 'Bubblegum Sans', cursive;
+  line-height: 1.2;
+}
+
+.recommendation-info p {
+  margin: 0;
+  color: #a68c69;
+  font-size: 11px;
+  font-family: 'Patrick Hand', cursive;
+  line-height: 1.3;
+}
+
+/* 推荐操作按钮容器 */
+.recommendation-actions {
+  display: flex;
+  justify-content: center;
+  margin: 15px 0 5px;
+}
+
+/* 返回图书馆按钮 */
+.back-to-library {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 8px 25px;
+  background: #fff;
+  border: 2px dashed #d4c4b0;
+  border-radius: 30px;
+  color: #785e3a;
+  font-family: 'Bubblegum Sans', cursive;
+  font-size: 16px;
+  text-decoration: none;
+  transition: all 0.3s ease;
+  min-width: 180px;
+}
+
+.back-to-library:hover {
+  background: #785e3a;
+  color: #fff;
+  border-style: solid;
+  transform: translateY(-2px);
+}
+
+.home-icon {
+  font-size: 18px;
+  transition: transform 0.3s ease;
+}
+
+.back-to-library:hover .home-icon {
+  transform: translateY(-2px);
+}
+
+/* 更多绘本按钮 */
+.more-books-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 8px 15px;
+  background: #FF8A65;
+  border: 2px solid #FF8A65;
+  border-radius: 30px;
+  color: #fff;
+  font-family: 'Bubblegum Sans', cursive;
+  font-size: 16px;
+  text-decoration: none;
+  transition: all 0.3s ease;
+  min-width: 180px;
+}
+
+.more-books-btn:hover {
+  background: #fff;
+  color: #FF8A65;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 10px rgba(255, 138, 101, 0.3);
+}
+
+.more-icon {
+  font-size: 18px;
+  transition: transform 0.3s ease;
+}
+
+.more-books-btn:hover .more-icon {
+  transform: rotate(10deg);
+}
+
+.recommendations-footer {
+  display: flex;
+  justify-content: center;
+  gap: 15px;
+  margin-top: 10px;
+  padding-top: 8px;
+  border-top: 1px dotted #d4c4b0;
+  font-size: 18px;
+}
+
+.recommendations-footer span {
+  display: inline-block;
+  transform: rotate(-5deg);
+  transition: all 0.3s ease;
+}
+
+.recommendations-footer span:nth-child(2) {
+  transform: rotate(5deg);
+}
+
+.recommendations-footer span:hover {
+  transform: translateY(-3px) rotate(0);
+}
+
+/* 优化图片容器样式 */
+.image-frame {
+  position: relative;
+  width: 100%;
+  height: 92%;
+  margin: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.image-container {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* 优化图片样式 */
+.page-image {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+/* 封面页特殊样式 */
+.page-content[data-page="cover"] {
+  position: relative;
+  overflow: hidden;
+  background-color: rgba(255, 245, 231, 0.95);
+}
+
+/* 装饰容器 */
+.page-content[data-page="cover"] .image-container {
+  position: relative;
+  z-index: 2;
+}
+
+/* 四角祥云装饰 */
+.page-content[data-page="cover"]::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 1;
+  /* 主要装饰层 - 祥云图案 */
+  background-image: 
+    /* 左上角祥云 */
+    radial-gradient(circle at 0 0, rgba(188, 143, 143, 0.25) 0, transparent 160px),
+    radial-gradient(ellipse at 80px 30px, rgba(188, 143, 143, 0.2) 0, transparent 120px),
+    radial-gradient(circle at 120px 60px, rgba(188, 143, 143, 0.15) 0, transparent 100px),
+    radial-gradient(ellipse at 60px 100px, rgba(188, 143, 143, 0.1) 0, transparent 80px),
+    
+    /* 右上角祥云 */
+    radial-gradient(circle at 100% 0, rgba(188, 143, 143, 0.25) 0, transparent 160px),
+    radial-gradient(ellipse at calc(100% - 80px) 30px, rgba(188, 143, 143, 0.2) 0, transparent 120px),
+    radial-gradient(circle at calc(100% - 120px) 60px, rgba(188, 143, 143, 0.15) 0, transparent 100px),
+    radial-gradient(ellipse at calc(100% - 60px) 100px, rgba(188, 143, 143, 0.1) 0, transparent 80px),
+    
+    /* 左下角祥云 */
+    radial-gradient(circle at 0 100%, rgba(188, 143, 143, 0.25) 0, transparent 160px),
+    radial-gradient(ellipse at 80px calc(100% - 30px), rgba(188, 143, 143, 0.2) 0, transparent 120px),
+    radial-gradient(circle at 120px calc(100% - 60px), rgba(188, 143, 143, 0.15) 0, transparent 100px),
+    radial-gradient(ellipse at 60px calc(100% - 100px), rgba(188, 143, 143, 0.1) 0, transparent 80px),
+    
+    /* 右下角祥云 */
+    radial-gradient(circle at 100% 100%, rgba(188, 143, 143, 0.25) 0, transparent 160px),
+    radial-gradient(ellipse at calc(100% - 80px) calc(100% - 30px), rgba(188, 143, 143, 0.2) 0, transparent 120px),
+    radial-gradient(circle at calc(100% - 120px) calc(100% - 60px), rgba(188, 143, 143, 0.15) 0, transparent 100px),
+    radial-gradient(ellipse at calc(100% - 60px) calc(100% - 100px), rgba(188, 143, 143, 0.1) 0, transparent 80px);
+  
+  background-repeat: no-repeat;
+  pointer-events: none;
+}
+
+.page-content[data-page="cover"]::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 1;
+  /* 次要装饰层 - 添加祥云纹理 */
+  background-image: 
+    /* 祥云纹理 */
+    repeating-radial-gradient(
+      circle at 50% 50%,
+      rgba(188, 143, 143, 0.1) 0px,
+      rgba(188, 143, 143, 0.1) 2px,
+      transparent 3px,
+      transparent 15px
+    ),
+    /* 云纹波浪 */
+    repeating-linear-gradient(
+      45deg,
+      rgba(188, 143, 143, 0.08) 0px,
+      rgba(188, 143, 143, 0.08) 2px,
+      transparent 2px,
+      transparent 10px
+    ),
+    repeating-linear-gradient(
+      -45deg,
+      rgba(188, 143, 143, 0.08) 0px,
+      rgba(188, 143, 143, 0.08) 2px,
+      transparent 2px,
+      transparent 10px
+    );
+  background-size: 
+    30px 30px,
+    20px 20px,
+    20px 20px;
+  background-position: center center;
+  background-repeat: repeat;
+  opacity: 1;
+  pointer-events: none;
+}
+
+/* 为封面图片添加温和的阴影效果 */
+.page-content[data-page="cover"] img {
+  position: relative;
+  z-index: 2;
+  box-shadow: 0 4px 15px rgba(188, 143, 143, 0.3);
+  border-radius: 8px;
+}
+
+/* 确保图片容器正确定位 */
+.page-content[data-page="cover"] .image-frame {
+  position: relative;
+  z-index: 2;
+} 

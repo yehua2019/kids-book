@@ -1,0 +1,207 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    @apply bg-white m-0 p-0 min-h-screen;
+  }
+}
+
+@layer components {
+  @import url('./styles/home.css');
+}
+
+@import url('./styles/book.css');
+
+/* Cover page styles */
+.info-page {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 4% 8%;
+  height: 100%;
+  background-color: #fdfaf7;
+  font-family: 'Bubblegum Sans', cursive;
+  text-align: center;
+  position: relative;
+  gap: 1.5rem;
+}
+
+.info-page h1 {
+  font-size: 3.8rem;
+  color: #785e3a;
+  margin: 0;
+  line-height: 1.2;
+  font-weight: bold;
+  max-width: 90%;
+  margin-bottom: 1rem;
+}
+
+.info-page .subtitle {
+  font-family: 'Patrick Hand', cursive;
+  font-size: 1.8rem;
+  color: #a68c69;
+  margin: 0 auto;
+  line-height: 1.4;
+  max-width: 75%;
+}
+
+.info-page .divider {
+  width: 40%;
+  height: 2px;
+  background: linear-gradient(to right, transparent, #d4c4b0, transparent);
+  margin: 2rem auto;
+}
+
+.info-page .age-range {
+  font-size: 1.4rem;
+  color: #785e3a;
+  margin: 1rem auto;
+  padding: 0.5rem 2rem;
+  border: 2px solid #d4c4b0;
+  border-radius: 30px;
+  background-color: rgba(212, 196, 176, 0.1);
+  display: inline-block;
+}
+
+.info-page .authors {
+  width: 100%;
+  padding: 0;
+  text-align: right;
+  font-family: 'Patrick Hand', cursive;
+  position: absolute;
+  bottom: 6%;
+  right: 8%;
+}
+
+.info-page .authors p {
+  color: #a68c69;
+  font-size: 1.2rem;
+  margin: 0.3rem 0;
+  line-height: 1.4;
+}
+
+.text-box {
+  font-family: 'Comic Sans MS', cursive, sans-serif;
+  font-size: 1.2rem;
+  line-height: 1.6;
+  padding: 1rem;
+  background-color: #fff;
+  border-radius: 8px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  margin: 1rem 0;
+}
+
+.feature-buttons {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  display: flex;
+  gap: 12px;
+  z-index: 1000;
+}
+
+.feature-button {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background-color: white;
+  border: 2px solid #FF9E80;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+.feature-button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 8px rgba(0,0,0,0.15);
+  background-color: #FFF3E0;
+}
+
+.feature-button:active {
+  transform: translateY(0);
+  box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+.feature-button svg {
+  width: 24px;
+  height: 24px;
+  color: #FF8A65;
+}
+
+.feature-button:hover svg {
+  color: #FF7043;
+}
+
+/* Layout toggle button specific styles */
+.feature-button[title*="Layout"] {
+  background-color: #A5D6A7;
+  border-color: #81C784;
+}
+
+.feature-button[title*="Layout"]:hover {
+  background-color: #C8E6C9;
+}
+
+.feature-button[title*="Layout"] svg {
+  color: #2E7D32;
+}
+
+.feature-button[title*="Layout"]:hover svg {
+  color: #1B5E20;
+}
+
+/* Text page styles */
+.text-page {
+  padding: 2rem;
+  background-color: #fdfaf7;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.text-page .story-text {
+  max-width: 80%;
+  margin: 0 auto;
+  font-family: 'Patrick Hand', cursive;
+  font-size: 1.25rem;
+  line-height: 1.8;
+  color: #5D4037;
+}
+
+.text-page .story-text p {
+  margin-bottom: 1.5rem;
+}
+
+.feature-button.disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  transform: none !important;
+  box-shadow: none !important;
+}
+
+.flipbook-container {
+  transition: opacity 0.3s ease;
+}
+
+.flipbook-container.transitioning {
+  opacity: 0.5;
+  pointer-events: none;
+}
+
+.loading {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  font-family: 'Bubblegum Sans', cursive;
+  font-size: 1.5rem;
+  color: #785e3a;
+  background-color: #fdfaf7;
+} 

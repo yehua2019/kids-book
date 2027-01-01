@@ -1,0 +1,105 @@
+/* Home styles */
+.home-container {
+  @apply min-h-screen bg-white;
+}
+
+.home-header {
+  @apply bg-white py-2 border-b border-gray-100;
+}
+
+.header-content {
+  @apply max-w-7xl mx-auto px-4;
+}
+
+.top-nav {
+  @apply flex items-center gap-8;
+}
+
+.logo {
+  @apply flex-shrink-0 hover:opacity-90 transition-opacity;
+}
+
+.logo-text {
+  @apply text-xl font-bold text-purple-800 flex items-center;
+}
+
+.search-container {
+  @apply w-64 relative;
+}
+
+.search-input {
+  @apply w-full h-8 pl-3 pr-8 text-sm border border-gray-200 rounded-md 
+  bg-gray-50 focus:outline-none focus:ring-1 focus:ring-blue-400 focus:border-blue-400;
+}
+
+.nav-items {
+  @apply flex items-center ml-auto gap-6;
+}
+
+.nav-link {
+  @apply flex items-center text-sm text-gray-600 hover:text-blue-500 transition-colors;
+}
+
+.nav-icon {
+  @apply text-lg mr-1.5;
+}
+
+.bottom-nav {
+  @apply mt-2 flex items-center gap-6;
+}
+
+.bottom-nav-link {
+  @apply text-sm text-blue-600 hover:text-blue-700 hover:underline;
+}
+
+.categories-bar {
+  @apply bg-white border-b border-gray-200;
+}
+
+.category-list {
+  @apply flex items-center;
+}
+
+.category-item {
+  @apply flex items-center px-4 py-2.5 hover:bg-gray-50 transition-colors;
+}
+
+.category-text {
+  @apply ml-2 text-xs font-bold;
+}
+
+.section-title {
+  @apply text-2xl font-bold text-gray-900 font-['Bubblegum_Sans'];
+}
+
+.section-container {
+  @apply bg-white rounded-2xl p-6 shadow-sm border border-gray-100;
+}
+
+.book-grid {
+  @apply grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-6 gap-6;
+}
+
+.book-card {
+  @apply cursor-pointer;
+}
+
+.book-card:hover .book-cover {
+  @apply shadow-lg;
+}
+
+.book-cover {
+  @apply aspect-[3/4] bg-gray-100 rounded-2xl mb-3 overflow-hidden transition-all;
+}
+
+.book-info {
+  @apply space-y-2;
+}
+
+.book-title {
+  @apply text-sm font-bold text-gray-900 line-clamp-2;
+}
+
+.new-badge {
+  @apply inline-block bg-red-500 text-white px-2 py-0.5 rounded text-xs font-bold;
+} 
