@@ -1,6 +1,7 @@
 import fs from 'fs'; import path from 'path';
 const root=path.join(process.cwd(),'public/books');
-const books=fs.readdirSync(root).filter(d=>fs.statSync(path.join(root,d)).isDirectory()).sort().map(folder=>{
+const order=['Barnaby_and_the_Whispering_Woods','Marking_the_boat_to_find_the_sword','The_Man_Who_Loved_Dragon','The_farmer_and_the_stump','The_snake_shadow_in_the_tea'];
+const books=fs.readdirSync(root).filter(d=>fs.statSync(path.join(root,d)).isDirectory()).sort((a,b)=>{const ia=order.indexOf(a),ib=order.indexOf(b);return (ia<0?order.length:ia)-(ib<0?order.length:ib)||a.localeCompare(b);}).map(folder=>{
   const dir=path.join(root,folder);
   const meta=JSON.parse(fs.readFileSync(path.join(dir,'metadata.json'),'utf8'));
   const story=JSON.parse(fs.readFileSync(path.join(dir,'story.json'),'utf8'));
