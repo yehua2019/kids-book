@@ -161,6 +161,103 @@
     }
   },
   {
+    "id": "the-farmer-who-fixed-the-fence",
+    "folder": "The_Farmer_Who_Fixed_the_Fence",
+    "title": "The Farmer Who Fixed the Fence",
+    "description": "Based on the Chinese idiom 'Wáng Yáng Bǔ Láo' (亡羊补牢), this gentle tale shows how a farmer learns it is never too late to fix a mistake and stop a problem from growing.",
+    "author": "Inspired by a Traditional Chinese Idiom",
+    "ageRange": "4–8",
+    "category": "Chinese Idiom",
+    "tags": [
+      "Chinese idiom",
+      "folk tale",
+      "moral story",
+      "sheep",
+      "wolf",
+      "wisdom",
+      "fixing mistakes"
+    ],
+    "coverImage": "books/The_Farmer_Who_Fixed_the_Fence/cover.webp",
+    "pages": [
+      "books/The_Farmer_Who_Fixed_the_Fence/1.webp",
+      "books/The_Farmer_Who_Fixed_the_Fence/2.webp",
+      "books/The_Farmer_Who_Fixed_the_Fence/3.webp",
+      "books/The_Farmer_Who_Fixed_the_Fence/4.webp",
+      "books/The_Farmer_Who_Fixed_the_Fence/5.webp",
+      "books/The_Farmer_Who_Fixed_the_Fence/6.webp",
+      "books/The_Farmer_Who_Fixed_the_Fence/7.webp",
+      "books/The_Farmer_Who_Fixed_the_Fence/8.webp",
+      "books/The_Farmer_Who_Fixed_the_Fence/9.webp",
+      "books/The_Farmer_Who_Fixed_the_Fence/10.webp",
+      "books/The_Farmer_Who_Fixed_the_Fence/11.webp",
+      "books/The_Farmer_Who_Fixed_the_Fence/12.webp"
+    ],
+    "storyPages": [
+      "Long ago, in a quiet village, Farmer Li kept ten fluffy sheep in a wooden pen.",
+      "One evening, he saw a small hole in the fence. \"Oh,\" he said. \"The fence is broken.\"",
+      "\"I will fix it tomorrow,\" said Farmer Li. He was tired, so he went home to sleep.",
+      "That night, a hungry wolf slipped through the hole. It took one little sheep away.",
+      "In the morning, Farmer Li counted his sheep. \"One, two, three... only nine!\" He saw wolf footprints by the hole.",
+      "His neighbour said, \"Fix the fence now, before the wolf comes back.\"",
+      "Farmer Li shook his head. \"One sheep is already gone. Fixing it now is too late.\"",
+      "The next morning, he counted again. \"Only eight!\" The wolf had come back in the night.",
+      "Now Farmer Li understood. \"If I wait, I will lose all my sheep. I must fix the fence today!\"",
+      "He worked all day with strong wood and rope. He fixed the hole and made the whole fence strong.",
+      "That night, the wolf came again, but it could not get in. The sheep slept safely, and Farmer Li smiled.",
+      "Wáng Yáng Bǔ Láo\n\"Fix the fence after losing a sheep.\"\nThis Chinese idiom teaches us:\nIt is never too late to fix a mistake.\nAct now, and stop the problem from growing."
+    ],
+    "textPositions": {
+      "0": {
+        "x": 0,
+        "y": 0
+      },
+      "1": {
+        "x": 0,
+        "y": 0
+      },
+      "2": {
+        "x": 0,
+        "y": 0
+      },
+      "3": {
+        "x": 0,
+        "y": 0
+      },
+      "4": {
+        "x": 0,
+        "y": 0
+      },
+      "5": {
+        "x": 0,
+        "y": 0
+      },
+      "6": {
+        "x": 0,
+        "y": 0
+      },
+      "7": {
+        "x": 0,
+        "y": 0
+      },
+      "8": {
+        "x": 0,
+        "y": 0
+      },
+      "9": {
+        "x": 0,
+        "y": 0
+      },
+      "10": {
+        "x": 0,
+        "y": 0
+      },
+      "11": {
+        "x": 0,
+        "y": 0
+      }
+    }
+  },
+  {
     "id": "the-man-who-loved-dragon",
     "folder": "The_Man_Who_Loved_Dragon",
     "title": "The Man Who Loved Dragon",
