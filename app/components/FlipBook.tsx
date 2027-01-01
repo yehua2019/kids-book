@@ -8,6 +8,21 @@ const Page=React.forwardRef<HTMLDivElement,{children:React.ReactNode}>(({childre
   <div className="page" ref={ref}><div className="page-content">{children}</div></div>);
 Page.displayName='Page';
 
+
+// Long page text: split into breathing paragraphs (existing line breaks first,
+// otherwise ~2 sentences per paragraph) so long copy never reads as one block.
+function paragraphs(text:string):string[]{
+  const lines=text.split(/\n+/).map(l=>l.trim()).filter(Boolean);
+  if(lines.length>1)return lines;
+  const sentences=(text.match(/[^.!?…]+[.!?…]+["”']?\s*/g)||[text]).map(x=>x.trim()).filter(Boolean);
+  if(sentences.length<=2)return [text.trim()];
+  const out:string[]=[];
+  for(let i=0;i<sentences.length;i+=2)out.push(sentences.slice(i,i+2).join(' '));
+  return out;
+}
+type Tier='short'|'medium'|'long';
+const tierOf=(text:string):Tier=>text.length>260?'long':text.length>130?'medium':'short';
+
 export default function FlipBook({book}:{book:Book}){
   const ref=useRef<any>(null);
   const boxRef=useRef<HTMLDivElement>(null);
@@ -72,15 +87,19 @@ export default function FlipBook({book}:{book:Book}){
       const text=book.storyPages[i]||'';
       const pos=book.textPositions[String(i+1)]||{x:0,y:0};
       if(mode==='text-and-image'){
-        out.push(<Page key={`t${i}`}><div className="text-page"><div className="story-text">
-          {text.split('\n').map((l,j)=><p key={j} className="mb-3 leading-relaxed" style={{fontSize:'clamp(17px,4.6vw,24px)'}}>{l}</p>)}</div></div></Page>);
+        const tier=tierOf(text);
+        out.push(<Page key={`t${i}`}><div className="text-page" style={{justifyContent:tier==='long'?'flex-start':'center',overflowY:'auto'}}><div className="story-text" style={{maxWidth:'34em',textAlign:tier==='short'?'center':'left',letterSpacing:'0.01em'}}>
+          {paragraphs(text).map((l,j)=><p key={j} style={{marginBottom:'0.85em',lineHeight:tier==='short'?1.65:1.8,fontSize:tier==='long'?'clamp(16px,4.2vw,21px)':tier==='medium'?'clamp(17px,4.5vw,23px)':'clamp(18px,4.8vw,25px)'}}>{l}</p>)}</div></div></Page>);
         out.push(<Page key={`i${i}`}><div className="h-full flex items-center justify-center bg-white">
           <img src={asset(src)} alt={`Page ${i+1}`} loading="lazy" className="h-full w-full object-cover"/></div></Page>);
       }else{
+        const tier=tierOf(text);
         out.push(<Page key={`p${i}`}><div className="relative h-full bg-[#fdfaf7] overflow-hidden flex flex-col">
-          <div className="flex-[1.55] min-h-0"><img src={asset(src)} alt={`Page ${i+1}`} loading="lazy" className="h-full w-full object-cover"/></div>
-          <div className="flex-1 min-h-0 overflow-y-auto px-4 py-3 sm:px-6 flex items-center justify-center">
-            <p className="text-center text-[#5D4037] leading-snug" style={{fontSize:'clamp(15px,4.2vw,21px)'}}>{text}</p>
+          <div className="min-h-0" style={{flex:tier==='long'?1.05:tier==='medium'?1.3:1.55}}><img src={asset(src)} alt={`Page ${i+1}`} loading="lazy" className="h-full w-full object-cover"/></div>
+          <div className="flex-1 min-h-0 overflow-y-auto px-5 py-4 sm:px-7 flex justify-center" style={{alignItems:tier==='short'?'center':'flex-start'}}>
+            <div className="text-[#5D4037]" style={{maxWidth:'34em',textAlign:tier==='short'?'center':'left',letterSpacing:'0.01em'}}>
+              {paragraphs(text).map((l,j)=><p key={j} style={{marginBottom:j<paragraphs(text).length-1?'0.7em':0,lineHeight:tier==='short'?1.55:1.72,fontSize:tier==='long'?'clamp(14.5px,3.9vw,19px)':tier==='medium'?'clamp(15.5px,4.1vw,20px)':'clamp(16px,4.3vw,21px)'}}>{l}</p>)}
+            </div>
           </div>
           <div className="absolute top-2 right-3 bg-white/85 rounded-full px-2 py-0.5 text-sm font-bold text-[#785e3a]">{i+1}</div>
         </div></Page>);
