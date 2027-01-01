@@ -21,16 +21,19 @@ export default function FlipBook({book}:{book:Book}){
     const m=localStorage.getItem(`book-layout-${book.id}`); if(m==='text-and-image'||m==='full-spread')setMode(m);
     setFav((JSON.parse(localStorage.getItem('favorites')||'[]') as string[]).includes(book.id));
   }catch{}},[book.id]);
-  useEffect(()=>()=>{try{speechSynthesis.cancel()}catch{}},[]);
+  const audioRef=useRef<HTMLAudioElement|null>(null);
+  const stopSpeak=useCallback(()=>{try{audioRef.current?.pause();audioRef.current=null;}catch{} try{speechSynthesis.cancel()}catch{} setSpeaking(false);},[]);
+  useEffect(()=>()=>{try{audioRef.current?.pause()}catch{} try{speechSynthesis.cancel()}catch{}},[]);
 
   const total=mode==='full-spread'?book.pages.length+2:book.pages.length*2+1;
   const onFlip=useCallback((e:{data:number})=>{
+    stopSpeak();
     setPage(e.data);
     try{const a=new Audio(asset('sound/page-flip.mp3'));a.volume=.4;a.play().catch(()=>{})}catch{}
     try{const p=JSON.parse(localStorage.getItem('readingProgress')||'{}');
       p[book.id]=Math.min(100,Math.round(e.data/Math.max(1,total-1)*100));
       localStorage.setItem('readingProgress',JSON.stringify(p));}catch{}
-  },[book.id,total]);
+  },[book.id,total,stopSpeak]);
 
   const flip=(dir:1|-1)=>{try{const pf=ref.current?.pageFlip();if(!pf)return;
     const cur=pf.getCurrentPageIndex();const step=mode==='text-and-image'?2:1;
@@ -40,12 +43,21 @@ export default function FlipBook({book}:{book:Book}){
   const toggleFav=()=>{try{let f=JSON.parse(localStorage.getItem('favorites')||'[]') as string[];
     f=fav?f.filter(x=>x!==book.id):[...f,book.id];localStorage.setItem('favorites',JSON.stringify(f));setFav(!fav);}catch{}};
   const toggleSpeak=()=>{
-    if(speaking){speechSynthesis.cancel();setSpeaking(false);return;}
-    const idx=mode==='full-spread'?page-2:Math.floor((page-1)/2)-1;
-    const text=book.storyPages[Math.max(0,Math.min(book.storyPages.length-1,idx))]||book.description;
-    const u=new SpeechSynthesisUtterance(text);u.lang='en-US';u.rate=.92;
-    u.onend=()=>setSpeaking(false);u.onerror=()=>setSpeaking(false);
-    speechSynthesis.cancel();speechSynthesis.speak(u);setSpeaking(true);
+    if(speaking){stopSpeak();return;}
+    const rawIdx=mode==='full-spread'?page-2:Math.floor((page-2)/2);
+    const idx=Math.max(0,Math.min(book.storyPages.length-1,rawIdx));
+    const text=book.storyPages[idx]||book.description;
+    const fallback=()=>{const u=new SpeechSynthesisUtterance(text);u.lang='en-US';u.rate=.92;
+      u.onend=()=>setSpeaking(false);u.onerror=()=>setSpeaking(false);
+      speechSynthesis.cancel();speechSynthesis.speak(u);setSpeaking(true);};
+    try{
+      const a=new Audio(asset(`audio/${book.id}/${idx+1}.mp3`));
+      audioRef.current=a;
+      a.onended=()=>setSpeaking(false);
+      a.onerror=()=>{audioRef.current=null;fallback();};
+      setSpeaking(true);
+      a.play().catch(()=>{audioRef.current=null;fallback();});
+    }catch{fallback();}
   };
 
   const pages=useMemo(()=>{
