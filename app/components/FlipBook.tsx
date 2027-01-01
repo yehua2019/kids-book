@@ -10,6 +10,9 @@ Page.displayName='Page';
 
 export default function FlipBook({book}:{book:Book}){
   const ref=useRef<any>(null);
+  const boxRef=useRef<HTMLDivElement>(null);
+  const [size,setSize]=useState({w:340,h:425});
+  useEffect(()=>{const el=boxRef.current;if(!el)return;const fit=()=>{const r=el.getBoundingClientRect();const w=Math.max(280,Math.min(r.width,720));const h=Math.max(340,Math.min(r.height,w/0.8));setSize({w:Math.round(Math.min(w,h*0.8)),h:Math.round(h)});};fit();const ro=new ResizeObserver(fit);ro.observe(el);return()=>ro.disconnect();},[]);
   const [mode,setMode]=useState<'full-spread'|'text-and-image'>('full-spread');
   const [page,setPage]=useState(0);
   const [fav,setFav]=useState(false);
@@ -52,23 +55,22 @@ export default function FlipBook({book}:{book:Book}){
       <p className="age-range">Perfect for ages {book.ageRange}</p>
       <p className="subtitle">{book.author}</p></div></Page>);
     out.push(<Page key="cover"><div className="h-full flex items-center justify-center bg-[#fdfaf7]">
-      <img src={asset(book.coverImage)} alt={`${book.title} cover`} className="max-h-full max-w-full object-contain p-4"/></div></Page>);
+      <img src={asset(book.coverImage)} alt={`${book.title} cover`} className="h-full w-full object-contain p-2"/></div></Page>);
     book.pages.forEach((src,i)=>{
       const text=book.storyPages[i]||'';
       const pos=book.textPositions[String(i+1)]||{x:0,y:0};
       if(mode==='text-and-image'){
         out.push(<Page key={`t${i}`}><div className="text-page"><div className="story-text">
-          {text.split('\n').map((l,j)=><p key={j} className="mb-4 text-2xl leading-relaxed">{l}</p>)}</div></div></Page>);
+          {text.split('\n').map((l,j)=><p key={j} className="mb-3 leading-relaxed" style={{fontSize:'clamp(17px,4.6vw,24px)'}}>{l}</p>)}</div></div></Page>);
         out.push(<Page key={`i${i}`}><div className="h-full flex items-center justify-center bg-white">
-          <img src={asset(src)} alt={`Page ${i+1}`} loading="lazy" className="max-h-full max-w-full object-contain"/></div></Page>);
+          <img src={asset(src)} alt={`Page ${i+1}`} loading="lazy" className="h-full w-full object-cover"/></div></Page>);
       }else{
-        out.push(<Page key={`p${i}`}><div className="relative h-full bg-white overflow-hidden">
-          <img src={asset(src)} alt={`Page ${i+1}`} loading="lazy" className="h-full w-full object-contain"/>
-          {text&&<div className="absolute left-1/2 max-w-[85%] bg-white/90 rounded-lg shadow px-4 py-2 text-center text-lg leading-snug"
-            style={{bottom:64,transform:`translate(calc(-50% + ${pos.x}px),${pos.y}px)`}}>
-            {text.split('\n').map((l,j)=><React.Fragment key={j}>{l}{j<text.split('\n').length-1&&<br/>}</React.Fragment>)}
-          </div>}
-          <div className="absolute bottom-3 right-5 font-bold text-[#785e3a]">{i+1}</div>
+        out.push(<Page key={`p${i}`}><div className="relative h-full bg-[#fdfaf7] overflow-hidden flex flex-col">
+          <div className="flex-[1.55] min-h-0"><img src={asset(src)} alt={`Page ${i+1}`} loading="lazy" className="h-full w-full object-cover"/></div>
+          <div className="flex-1 min-h-0 overflow-y-auto px-4 py-3 sm:px-6 flex items-center justify-center">
+            <p className="text-center text-[#5D4037] leading-snug" style={{fontSize:'clamp(15px,4.2vw,21px)'}}>{text}</p>
+          </div>
+          <div className="absolute top-2 right-3 bg-white/85 rounded-full px-2 py-0.5 text-sm font-bold text-[#785e3a]">{i+1}</div>
         </div></Page>);
       }
     });
@@ -86,19 +88,19 @@ export default function FlipBook({book}:{book:Book}){
     return out;
   },[book,mode]);
 
-  return <div className="flipbook-wrapper">
-    <div className="flex flex-wrap items-center justify-between gap-3 mb-4">
-      <Link href="/" className="font-semibold text-[#5D4037]">← Back to Library</Link>
+  return <div className="h-full flex flex-col">
+    <div className="shrink-0 flex flex-wrap items-center justify-between gap-2 pb-2">
+      <Link href="/" className="font-semibold text-[#5D4037] text-sm sm:text-base bg-white border-2 border-[#FF9E80] rounded-full px-3 py-1.5">← Library</Link>
       <div className="flex gap-2">
-        <button onClick={toggleSpeak} className="bg-white border-2 border-[#FF9E80] rounded-full px-4 py-2 font-semibold" title="Read this page aloud">{speaking?'⏸ Stop':'🔊 Read to Me'}</button>
-        <button onClick={toggleFav} className="bg-white border-2 border-[#FF9E80] rounded-full px-4 py-2 font-semibold">{fav?'❤️ Saved':'🤍 Favorite'}</button>
-        <button onClick={toggleMode} className="bg-white border-2 border-[#81C784] rounded-full px-4 py-2 font-semibold">{mode==='full-spread'?'📖 Text + Image':'🖼 Full Spread'}</button>
+        <button onClick={toggleSpeak} className="bg-white border-2 border-[#FF9E80] rounded-full px-3 py-1.5 text-sm sm:text-base font-semibold" title="Read this page aloud">{speaking?'⏸ Stop':'🔊 Read to Me'}</button>
+        <button onClick={toggleFav} className="bg-white border-2 border-[#FF9E80] rounded-full px-3 py-1.5 text-sm sm:text-base font-semibold">{fav?'❤️ Saved':'🤍 Favorite'}</button>
+        <button onClick={toggleMode} className="bg-white border-2 border-[#81C784] rounded-full px-3 py-1.5 text-sm sm:text-base font-semibold">{mode==='full-spread'?'📖 Text + Image':'🖼 Full Spread'}</button>
       </div>
     </div>
-    <div key={mode} className="flipbook-container">
+    <div ref={boxRef} className="flex-1 min-h-0 w-full flex items-center justify-center overflow-hidden">
       {/* @ts-ignore react-pageflip types */}
-      <HTMLFlipBook width={600} height={800} size="stretch" minWidth={300} maxWidth={900}
-        minHeight={400} maxHeight={1200} maxShadowOpacity={0.5} showCover={false}
+      <HTMLFlipBook key={`${mode}-${size.w}x${size.h}`} width={size.w} height={size.h} size="fixed" minWidth={280} maxWidth={720}
+        minHeight={340} maxHeight={900} maxShadowOpacity={0.5} showCover={false}
         mobileScrollSupport onFlip={onFlip} className="demo-book" ref={ref}
         style={{margin:'0 auto'}} startPage={0} drawShadow flippingTime={400}
         usePortrait startZIndex={0} autoSize clickEventForward useMouseEvents
@@ -106,7 +108,7 @@ export default function FlipBook({book}:{book:Book}){
         {pages}
       </HTMLFlipBook>
     </div>
-    <div className="flex items-center justify-center gap-4 mt-4">
+    <div className="shrink-0 flex items-center justify-center gap-3 pt-2" style={{paddingBottom:'max(0.25rem, env(safe-area-inset-bottom))'} }>
       <button onClick={()=>flip(-1)} disabled={page<=0} className="bg-[#FF8A65] disabled:opacity-40 text-white px-5 py-2 rounded-full font-semibold">‹ Previous</button>
       <span className="text-[#5D4037] font-semibold">{page===0?'Info':page>=total-1?'The End':`Page ${page} of ${total-1}`}</span>
       <button onClick={()=>flip(1)} disabled={page>=total-1} className="bg-[#FF8A65] disabled:opacity-40 text-white px-5 py-2 rounded-full font-semibold">Next ›</button>

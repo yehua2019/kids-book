@@ -8,11 +8,11 @@ export function generateMetadata({params}:{params:{id:string}}){
 }
 export default function BookPage({params}:{params:{id:string}}){
   const book=books.find(b=>b.id===params.id); if(!book)notFound();
-  return <div className="min-h-screen bg-[#FFF8E1]">
-    <nav className="bg-white shadow-sm py-4 px-6 mb-6"><div className="max-w-6xl mx-auto">
-      <h1 className="text-xl font-bold text-[#5D4037] text-center" style={{fontFamily:'Bubblegum Sans,cursive'}}>{book.title}</h1>
-    </div></nav>
-    <main className="max-w-5xl mx-auto px-4 pb-10"><div className="bg-white rounded-2xl shadow-lg p-4 md:p-8">
+  return <div className="h-[100dvh] flex flex-col bg-[#FFF8E1] overflow-hidden">
+    <nav className="shrink-0 bg-white shadow-sm py-2.5 px-4 z-20" style={{paddingTop:'max(0.625rem, env(safe-area-inset-top))'}}>
+      <h1 className="text-base sm:text-xl font-bold text-[#5D4037] text-center leading-tight" style={{fontFamily:'Bubblegum Sans,cursive'}}>{book.title}</h1>
+    </nav>
+    <main className="flex-1 min-h-0 w-full max-w-5xl mx-auto px-2 sm:px-4 py-2">
       <FlipBook book={book}/>
-    </div></main></div>;
+    </main></div>;
 }
