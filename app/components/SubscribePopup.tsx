@@ -8,11 +8,13 @@ export default function SubscribePopup() {
   const [error, setError] = useState('')
 
   useEffect(() => {
+    const onOpen = () => setOpen(true)
+    window.addEventListener('kidsbook-open-subscribe', onOpen)
+    let t: ReturnType<typeof setTimeout> | undefined
     try {
-      if (sessionStorage.getItem('kidsbook-subscribe-seen')) return
-    } catch {}
-    const t = setTimeout(() => setOpen(true), 12000)
-    return () => clearTimeout(t)
+      if (!sessionStorage.getItem('kidsbook-subscribe-seen')) t = setTimeout(() => setOpen(true), 12000)
+    } catch { t = setTimeout(() => setOpen(true), 12000) }
+    return () => { window.removeEventListener('kidsbook-open-subscribe', onOpen); if (t) clearTimeout(t) }
   }, [])
 
   const close = () => {
@@ -36,10 +38,6 @@ export default function SubscribePopup() {
 
   return (
     <>
-      <button onClick={() => setOpen(true)} aria-label="Get new story alerts"
-        style={{ position: 'fixed', left: 12, bottom: 'calc(76px + env(safe-area-inset-bottom))', zIndex: 60, background: '#5D4037', color: '#FFF8E1', border: 'none', borderRadius: 999, padding: '8px 14px', fontSize: 14, cursor: 'pointer', boxShadow: '0 2px 8px rgba(0,0,0,.25)' }}>
-        ✉️ New stories
-      </button>
       {open && (
         <div onClick={close} style={{ position: 'fixed', inset: 0, zIndex: 70, background: 'rgba(0,0,0,.45)', display: 'flex', alignItems: 'center', justifyContent: 'center', padding: 16 }}>
           <div onClick={(e) => e.stopPropagation()} style={{ background: '#FFF8E1', borderRadius: 20, padding: 24, maxWidth: 380, width: '100%', textAlign: 'center', boxShadow: '0 8px 30px rgba(0,0,0,.3)', position: 'relative' }}>

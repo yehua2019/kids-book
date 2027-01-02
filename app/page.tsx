@@ -23,7 +23,7 @@ export default function HomePage(){
       <input value={search} onChange={e=>setSearch(e.target.value)} placeholder="Search for stories…"
         className="order-3 sm:order-none w-full sm:w-64 py-2 px-4 rounded-full border-2 border-[#FFB74D] focus:outline-none"/>
       <nav className="flex gap-5 text-white font-semibold">
-        <a href="#all-books">Explore</a><button onClick={()=>setCat('Favorites')}>❤️ My Library</button>
+        <button onClick={()=>window.dispatchEvent(new Event('kidsbook-open-subscribe'))}>✉️ New Books</button><button onClick={()=>setCat('Favorites')}>❤️ My Library</button>
       </nav></div></header>
     <main className="max-w-7xl mx-auto px-4 py-5 sm:py-8">
       <section className="mb-8 relative rounded-3xl overflow-hidden bg-gradient-to-r from-[#A5D6A7] to-[#81C784] shadow-lg p-5 sm:p-8 md:p-12 flex flex-col md:flex-row items-center gap-5">
