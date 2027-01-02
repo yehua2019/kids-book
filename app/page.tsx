@@ -2,6 +2,7 @@
 import React,{useEffect,useMemo,useState} from 'react';
 import Link from 'next/link';
 import {books,asset} from './lib/books';
+import {LogoMark,NewBooksIcon,LibraryIcon} from './components/Icons';
 
 export default function HomePage(){
   const [search,setSearch]=useState(''); const [cat,setCat]=useState('All');
@@ -18,12 +19,12 @@ export default function HomePage(){
   const featured=books.slice(0,3);
   return <div className="min-h-screen bg-gradient-to-b from-[#FFF8E1] to-[#FFECB3]">
     <header className="bg-[#FF9E80] shadow-md sticky top-0 z-30"><div className="max-w-7xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-x-3 gap-y-2">
-      <Link href="/" className="flex items-center gap-2"><span className="w-10 h-10 bg-white rounded-full flex items-center justify-center text-2xl shadow">📚</span>
+      <Link href="/" className="flex items-center gap-2"><span className="w-11 h-11 bg-[#FFF7E6] rounded-[14px] flex items-center justify-center shadow ring-2 ring-white/70"><LogoMark size={34}/></span>
       <span className="text-xl sm:text-2xl font-bold text-white" style={{fontFamily:'Bubblegum Sans,cursive'}}>Kids Book</span></Link>
       <input value={search} onChange={e=>setSearch(e.target.value)} placeholder="Search for stories…"
         className="order-3 sm:order-none w-full sm:w-64 py-2 px-4 rounded-full border-2 border-[#FFB74D] focus:outline-none"/>
       <nav className="flex gap-5 text-white font-semibold">
-        <button onClick={()=>window.dispatchEvent(new Event('kidsbook-open-subscribe'))}>✉️ New Books</button><button onClick={()=>setCat('Favorites')}>❤️ My Library</button>
+        <button onClick={()=>window.dispatchEvent(new Event('kidsbook-open-subscribe'))} className="flex items-center gap-1.5 bg-white/20 hover:bg-white/30 rounded-full px-3 py-1.5 transition-colors"><NewBooksIcon/>New Books</button><button onClick={()=>setCat('Favorites')} className="flex items-center gap-1.5 bg-white/20 hover:bg-white/30 rounded-full px-3 py-1.5 transition-colors"><LibraryIcon/>My Library</button>
       </nav></div></header>
     <main className="max-w-7xl mx-auto px-4 py-5 sm:py-8">
       <section className="mb-8 relative rounded-3xl overflow-hidden bg-gradient-to-r from-[#A5D6A7] to-[#81C784] shadow-lg p-5 sm:p-8 md:p-12 flex flex-col md:flex-row items-center gap-5">
@@ -42,7 +43,7 @@ export default function HomePage(){
       </div>
       <section id="all-books">
         <h2 className="text-2xl sm:text-3xl font-bold mb-4 text-[#5D4037]" style={{fontFamily:'Bubblegum Sans,cursive'}}>Story Library</h2>
-        {shown.length===0?<p className="text-[#5D4037] text-lg">No stories here yet — try another search, or tap ❤️ on a book to add it to My Library.</p>:
+        {shown.length===0?<p className="text-[#5D4037] text-lg">No stories here yet — try another search, or tap Favorite on a book to add it to My Library.</p>:
         <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-3 sm:gap-6">
           {shown.map(b=><Link key={b.id} href={`/book/${b.id}/`} className="bg-white rounded-2xl overflow-hidden shadow-md hover:shadow-xl group flex flex-col">
             <div className="relative"><img src={asset(b.coverImage)} alt={b.title} loading="lazy" className="aspect-[3/4] w-full object-cover group-hover:scale-105 transition-transform"/>
@@ -56,7 +57,7 @@ export default function HomePage(){
       </section>
     </main>
     <footer className="bg-[#FF9E80] text-white py-8 mt-8"><div className="max-w-7xl mx-auto px-4 text-center">
-      <p className="text-xl font-bold" style={{fontFamily:'Bubblegum Sans,cursive'}}>Kids Book</p>
+      <p className="text-xl font-bold flex items-center justify-center gap-2" style={{fontFamily:'Bubblegum Sans,cursive'}}><span className="w-9 h-9 bg-[#FFF7E6] rounded-[11px] flex items-center justify-center shadow"><LogoMark size={28}/></span>Kids Book</p>
       <p className="text-sm mt-1">Chinese idiom stories for kids — made for reading together.</p>
       <p className="text-sm mt-4">© 2027 Kids Book. All rights reserved.</p></div></footer>
   </div>;
