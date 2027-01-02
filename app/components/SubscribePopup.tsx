@@ -37,7 +37,7 @@ export default function SubscribePopup() {
   return (
     <>
       <button onClick={() => setOpen(true)} aria-label="Get new story alerts"
-        style={{ position: 'fixed', left: 12, bottom: 12, zIndex: 60, background: '#5D4037', color: '#FFF8E1', border: 'none', borderRadius: 999, padding: '8px 14px', fontSize: 14, cursor: 'pointer', boxShadow: '0 2px 8px rgba(0,0,0,.25)' }}>
+        style={{ position: 'fixed', left: 12, bottom: 'calc(76px + env(safe-area-inset-bottom))', zIndex: 60, background: '#5D4037', color: '#FFF8E1', border: 'none', borderRadius: 999, padding: '8px 14px', fontSize: 14, cursor: 'pointer', boxShadow: '0 2px 8px rgba(0,0,0,.25)' }}>
         ✉️ New stories
       </button>
       {open && (

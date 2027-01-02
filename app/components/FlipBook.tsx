@@ -27,7 +27,7 @@ export default function FlipBook({book}:{book:Book}){
   const ref=useRef<any>(null);
   const boxRef=useRef<HTMLDivElement>(null);
   const [size,setSize]=useState({w:340,h:425});
-  useEffect(()=>{const el=boxRef.current;if(!el)return;const fit=()=>{const r=el.getBoundingClientRect();const w=Math.max(280,Math.min(r.width,720));const h=Math.max(340,Math.min(r.height,w/0.8));setSize({w:Math.round(Math.min(w,h*0.8)),h:Math.round(h)});};fit();const ro=new ResizeObserver(fit);ro.observe(el);return()=>ro.disconnect();},[]);
+  useEffect(()=>{const el=boxRef.current;if(!el)return;const fit=()=>{const r=el.getBoundingClientRect();const ar=r.width>700?0.85:0.64;const w=Math.max(280,Math.min(r.width,880));const h=Math.max(340,Math.min(r.height,w/ar));setSize({w:Math.round(Math.min(w,h*ar)),h:Math.round(h)});};fit();const ro=new ResizeObserver(fit);ro.observe(el);return()=>ro.disconnect();},[]);
   const [mode,setMode]=useState<'full-spread'|'text-and-image'>('full-spread');
   const [page,setPage]=useState(0);
   const [fav,setFav]=useState(false);
@@ -90,16 +90,16 @@ export default function FlipBook({book}:{book:Book}){
       if(mode==='text-and-image'){
         const tier=tierOf(text);
         out.push(<Page key={`t${i}`}><div className="text-page" style={{justifyContent:tier==='long'?'flex-start':'center',overflowY:'auto'}}><div className="story-text" style={{maxWidth:'34em',textAlign:tier==='short'?'center':'left',letterSpacing:'0.01em'}}>
-          {paragraphs(text).map((l,j)=><p key={j} style={{marginBottom:'0.85em',lineHeight:tier==='short'?1.65:1.8,fontSize:tier==='long'?'clamp(16px,4.2vw,21px)':tier==='medium'?'clamp(17px,4.5vw,23px)':'clamp(18px,4.8vw,25px)'}}>{l}</p>)}</div></div></Page>);
+          {paragraphs(text).map((l,j)=><p key={j} style={{marginBottom:'0.85em',lineHeight:tier==='short'?1.65:1.8,fontSize:tier==='long'?'clamp(18px,4.8vw,24px)':tier==='medium'?'clamp(19px,5.1vw,26px)':'clamp(20px,5.4vw,28px)'}}>{l}</p>)}</div></div></Page>);
         out.push(<Page key={`i${i}`}><div className="h-full flex items-center justify-center bg-white">
-          <img src={asset(src)} alt={`Page ${i+1}`} loading="lazy" className="h-full w-full object-cover"/></div></Page>);
+          <img src={asset(src)} alt={`Page ${i+1}`} loading="lazy" className="h-full w-full" style={{objectFit:'cover',objectPosition:'center 30%'}}/></div></Page>);
       }else{
         const tier=tierOf(text);
         out.push(<Page key={`p${i}`}><div className="relative h-full bg-[#fdfaf7] overflow-hidden flex flex-col">
-          <div className="min-h-0" style={{flex:tier==='long'?1.05:tier==='medium'?1.3:1.55}}><img src={asset(src)} alt={`Page ${i+1}`} loading="lazy" className="h-full w-full object-cover"/></div>
-          <div className="flex-1 min-h-0 overflow-y-auto px-5 py-4 sm:px-7 flex justify-center" style={{alignItems:tier==='short'?'center':'flex-start'}}>
+          <div className="min-h-0" style={{flex:tier==='long'?1.5:tier==='medium'?1.9:2.3}}><img src={asset(src)} alt={`Page ${i+1}`} loading="lazy" className="h-full w-full" style={{objectFit:'cover',objectPosition:'center 30%'}}/></div>
+          <div className="flex-1 min-h-0 overflow-y-auto px-4 py-3 sm:px-6 flex justify-center" style={{alignItems:tier==='short'?'center':'flex-start'}}>
             <div className="text-[#5D4037]" style={{maxWidth:'34em',textAlign:tier==='short'?'center':'left',letterSpacing:'0.01em'}}>
-              {paragraphs(text).map((l,j)=><p key={j} style={{marginBottom:j<paragraphs(text).length-1?'0.7em':0,lineHeight:tier==='short'?1.55:1.72,fontSize:tier==='long'?'clamp(14.5px,3.9vw,19px)':tier==='medium'?'clamp(15.5px,4.1vw,20px)':'clamp(16px,4.3vw,21px)'}}>{l}</p>)}
+              {paragraphs(text).map((l,j)=><p key={j} style={{marginBottom:j<paragraphs(text).length-1?'0.7em':0,lineHeight:tier==='short'?1.55:1.72,fontSize:tier==='long'?'clamp(16px,4.4vw,21px)':tier==='medium'?'clamp(17px,4.7vw,23px)':'clamp(18.5px,5vw,25px)'}}>{l}</p>)}
             </div>
           </div>
           <div className="absolute top-2 right-3 bg-white/85 rounded-full px-2 py-0.5 text-sm font-bold text-[#785e3a]">{i+1}</div>
@@ -144,7 +144,7 @@ export default function FlipBook({book}:{book:Book}){
     </div>
     <div ref={boxRef} className="flex-1 min-h-0 w-full flex items-center justify-center overflow-hidden">
       {/* @ts-ignore react-pageflip types */}
-      <HTMLFlipBook key={`${mode}-${size.w}x${size.h}`} width={size.w} height={size.h} size="fixed" minWidth={280} maxWidth={720}
+      <HTMLFlipBook key={`${mode}-${size.w}x${size.h}`} width={size.w} height={size.h} size="fixed" minWidth={280} maxWidth={880}
         minHeight={340} maxHeight={900} maxShadowOpacity={0.5} showCover={false}
         mobileScrollSupport onFlip={onFlip} className="demo-book" ref={ref}
         style={{margin:'0 auto'}} startPage={0} drawShadow flippingTime={400}
