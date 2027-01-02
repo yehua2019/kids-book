@@ -4,7 +4,11 @@ import {notFound} from 'next/navigation';
 export function generateStaticParams(){return books.map(b=>({id:b.id}))}
 export function generateMetadata({params}:{params:{id:string}}){
   const b=books.find(x=>x.id===params.id);
-  return {title:b?`${b.title} | Kids Book`:'Kids Book',description:b?.description};
+  const title=b?`${b.title} | Kids Book`:'Kids Book';
+  const image=b?`https://yehua2019.github.io/kids-book/${b.coverImage}`:undefined;
+  return {title,description:b?.description,
+    openGraph:{title,description:b?.description,type:'book',images:image?[{url:image,alt:b?.title}]:undefined},
+    twitter:{card:'summary_large_image',title,description:b?.description,images:image?[image]:undefined}};
 }
 export default function BookPage({params}:{params:{id:string}}){
   const book=books.find(b=>b.id===params.id); if(!book)notFound();
