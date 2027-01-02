@@ -1,13 +1,17 @@
 'use client'
 import { useEffect, useState } from 'react'
+import { usePathname } from 'next/navigation'
 
 export default function SubscribePopup() {
+  const pathname = usePathname()
+  const isHome = pathname === '/'
   const [open, setOpen] = useState(false)
   const [email, setEmail] = useState('')
   const [done, setDone] = useState(false)
   const [error, setError] = useState('')
 
   useEffect(() => {
+    if (!isHome) { setOpen(false); return }
     const onOpen = () => setOpen(true)
     window.addEventListener('kidsbook-open-subscribe', onOpen)
     let t: ReturnType<typeof setTimeout> | undefined
@@ -15,7 +19,7 @@ export default function SubscribePopup() {
       if (!sessionStorage.getItem('kidsbook-subscribe-seen')) t = setTimeout(() => setOpen(true), 12000)
     } catch { t = setTimeout(() => setOpen(true), 12000) }
     return () => { window.removeEventListener('kidsbook-open-subscribe', onOpen); if (t) clearTimeout(t) }
-  }, [])
+  }, [isHome])
 
   const close = () => {
     setOpen(false)
@@ -38,7 +42,7 @@ export default function SubscribePopup() {
 
   return (
     <>
-      {open && (
+      {open && isHome && (
         <div onClick={close} style={{ position: 'fixed', inset: 0, zIndex: 70, background: 'rgba(0,0,0,.45)', display: 'flex', alignItems: 'center', justifyContent: 'center', padding: 16 }}>
           <div onClick={(e) => e.stopPropagation()} style={{ background: '#FFF8E1', borderRadius: 20, padding: 24, maxWidth: 380, width: '100%', textAlign: 'center', boxShadow: '0 8px 30px rgba(0,0,0,.3)', position: 'relative' }}>
             <button onClick={close} aria-label="Close" style={{ position: 'absolute', top: 8, right: 12, background: 'none', border: 'none', fontSize: 20, cursor: 'pointer', color: '#5D4037' }}>✕</button>
