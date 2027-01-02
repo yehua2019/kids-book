@@ -3,6 +3,7 @@ import React,{useCallback,useEffect,useMemo,useRef,useState} from 'react';
 import HTMLFlipBook from 'react-pageflip';
 import Link from 'next/link';
 import {Book,books,asset} from '../lib/books';
+import {HeartIcon,SpeakerIcon,PauseIcon,SpreadIcon,PictureIcon,BackIcon,HomeIcon,SparkleIcon} from './Icons';
 
 const Page=React.forwardRef<HTMLDivElement,{children:React.ReactNode}>(({children},ref)=>
   <div className="page" ref={ref}><div className="page-content">{children}</div></div>);
@@ -118,7 +119,7 @@ export default function FlipBook({book}:{book:Book}){
     out.push(<Page key="end"><div className="h-full overflow-y-auto bg-[#fdfaf7] px-4 py-4 text-center">
       <div className="m-auto flex min-h-full w-full flex-col items-center justify-center">
       <h2 className="text-3xl sm:text-4xl font-bold text-[#785e3a] mb-2" style={{fontFamily:'Bubblegum Sans,cursive'}}>The End</h2>
-      <p className="text-[#a68c69] text-lg sm:text-xl mb-4">Thanks for reading! ✨</p>
+      <p className="text-[#a68c69] text-lg sm:text-xl mb-4 flex items-center gap-1.5">Thanks for reading! <SparkleIcon/></p>
       <h3 className="font-bold text-[#785e3a] mb-3">You might also enjoy:</h3>
       <div className="grid w-full max-w-sm grid-cols-3 items-start gap-2 sm:gap-3">{recs.map(b=>
         <Link key={b.id} href={`/book/${b.id}/`} className="flex min-w-0 flex-col items-center">
@@ -127,7 +128,7 @@ export default function FlipBook({book}:{book:Book}){
             style={{display:'-webkit-box',WebkitLineClamp:2,WebkitBoxOrient:'vertical'}}>{b.title}</span>
         </Link>)}
       </div>
-      <Link href="/" className="relative z-10 mt-3 shrink-0 bg-[#FF8A65] text-white px-6 py-2 rounded-full font-semibold">🏠 Back to Library</Link>
+      <Link href="/" className="relative z-10 mt-3 shrink-0 bg-[#FF8A65] text-white px-6 py-2 rounded-full font-semibold"><span className="flex items-center gap-1.5"><HomeIcon/>Back to Library</span></Link>
       </div>
     </div></Page>);
     return out;
@@ -135,11 +136,11 @@ export default function FlipBook({book}:{book:Book}){
 
   return <div className="h-full flex flex-col">
     <div className="shrink-0 flex flex-wrap items-center justify-between gap-2 pb-2">
-      <Link href="/" className="font-semibold text-[#5D4037] text-sm sm:text-base bg-white border-2 border-[#FF9E80] rounded-full px-3 py-1.5">← Library</Link>
+      <Link href="/" className="font-semibold text-[#5D4037] text-sm sm:text-base bg-white border-2 border-[#FF9E80] rounded-full px-3 py-1.5"><span className="flex items-center gap-1"><BackIcon/>Library</span></Link>
       <div className="flex gap-2">
-        <button onClick={toggleSpeak} className="bg-white border-2 border-[#FF9E80] rounded-full px-3 py-1.5 text-sm sm:text-base font-semibold" title="Read this page aloud">{speaking?'⏸ Stop':'🔊 Read to Me'}</button>
-        <button onClick={toggleFav} className="bg-white border-2 border-[#FF9E80] rounded-full px-3 py-1.5 text-sm sm:text-base font-semibold">{fav?'❤️ Saved':'🤍 Favorite'}</button>
-        <button onClick={toggleMode} className="bg-white border-2 border-[#81C784] rounded-full px-3 py-1.5 text-sm sm:text-base font-semibold">{mode==='full-spread'?'📖 Text + Image':'🖼 Full Spread'}</button>
+        <button onClick={toggleSpeak} className="bg-white border-2 border-[#FF9E80] rounded-full px-3 py-1.5 text-sm sm:text-base font-semibold" title="Read this page aloud"><span className="flex items-center gap-1.5">{speaking?<><PauseIcon/>Stop</>:<><SpeakerIcon/>Read to Me</>}</span></button>
+        <button onClick={toggleFav} className="bg-white border-2 border-[#FF9E80] rounded-full px-3 py-1.5 text-sm sm:text-base font-semibold"><span className="flex items-center gap-1.5"><HeartIcon filled={fav}/>{fav?'Saved':'Favorite'}</span></button>
+        <button onClick={toggleMode} className="bg-white border-2 border-[#81C784] rounded-full px-3 py-1.5 text-sm sm:text-base font-semibold"><span className="flex items-center gap-1.5">{mode==='full-spread'?<><SpreadIcon/>Text + Image</>:<><PictureIcon/>Full Spread</>}</span></button>
       </div>
     </div>
     <div ref={boxRef} className="flex-1 min-h-0 w-full flex items-center justify-center overflow-hidden">
